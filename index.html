@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Help Desk</title>
+  <style>
+    /* Global Styles */
+    :root {
+      /* Light Mode Colors (Default) */
+      --primary-color: #007bff;
+      --primary-hover: #0056b3;
+      --secondary-color: #6c757d;
+      --secondary-hover: #5a6268;
+      --danger-color: #dc3545;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --info-color: #17a2b8;
+      --light-color: #f8f9fa;
+      --dark-color: #343a40;
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --border-color: #dee2e6;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    
+    /* ============================================================
+       DARK MODE STYLES
+       ============================================================ */
+    body.dark {
+      --primary-color: #0d6efd;
+      --primary-hover: #3b82f6;
+      --secondary-color: #6c757d;
+      --secondary-hover: #868e96;
+      --light-color: #212529; /* Darker version of card */
+      --dark-color: #e9ecef;  /* Light text */
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #495057;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    body.dark .btn-secondary {
+        background-color: #343a40;
+        color: var(--dark-color);
+        border-color: #6c757d;
+    }
+    body.dark .btn-secondary:hover {
+        background-color: #495057;
+    }
+
+    body.dark .form-group input,
+    body.dark .form-group select,
+    body.dark .form-group textarea {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+        border-color: #444;
+    }
+    
+    body.dark .form-group input:focus,
+    body.dark .form-group select:focus,
+    body.dark .form-group textarea:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(13,110,253,0.25);
+    }
+    
+    body.dark p a {
+        color: #69a6fd;
+    }
+    /* ============================================================
+       END DARK MODE
+       ============================================================ */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--dark-color);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+    
+    #login-screen, #register-screen {
+        max-width: 450px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--dark-color);
+    }
+    
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .form-group input[type="file"] {
+        padding: 0.5rem;
+    }
+
+    .btn, .btn-secondary {
+      display: inline-block;
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: #fff;
+    }
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn:active {
+        transform: scale(0.99);
+    }
+    .btn:disabled {
+        background-color: var(--secondary-color);
+        cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--light-color);
+      color: var(--dark-color);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background-color: #e2e6ea;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    p a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    p a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: var(--danger-color);
+      margin-bottom: 1rem;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header h1 {
+        font-size: 1.75rem;
+    }
+    .header nav {
+        display: flex;
+        gap: 0.75rem;
+    }
+    .header nav a {
+        width: auto;
+        padding: 0.6rem 1rem;
+    }
+    
+    .feed-container {
+        display: grid;
+        gap: 1.5rem;
+    }
+    .feed-item {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border-color);
+        position: relative;
+    }
+    .feed-item-header {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 0.5rem;
+    }
+    .feed-item-location {
+        font-size: 0.95rem;
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+    }
+    .feed-item-image {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-top: 1rem;
+    }
+    .feed-item-status {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Status Colors */
+    .status-Submitted {
+      background-color: var(--info-color);
+      color: #fff;
+    }
+    .status-In-Review, .status-Working {
+      background-color: var(--warning-color);
+      color: #333;
+    }
+    .status-Completed {
+      background-color: var(--success-color);
+      color: #fff;
+    }
+    .status-Unassigned {
+        background-color: #eee;
+        color: #555;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 10px;
+        }
+        .card {
+            padding: 1.5rem;
+        }
+        .header {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .header nav {
+            width: 100%;
+        }
+        .header nav a {
+            flex-grow: 1;
+        }
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+  </style>
+</head>
+<body class="dark"> <div id="login-screen" class="card">
+    <h2>Student & Admin Login</h2> <form id="login-form">
+      <div class="form-group">
+        <label for="login-usn">USN</label>
+        <input type="text" id="login-usn" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" required>
+      </div>
+      <div id="login-error" class="error-message"></div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <p>New user? <a href="#" id="show-register-btn">Register here</a></p>
+  </div>
+
+  <div id="register-screen" class="card" style="display:none;">
+    <h2>Student Register</h2>
+    <form id="register-form">
+      <div class="form-group">
+        <label for="register-usn">USN</label>
+        <input type="text" id="register-usn" required>
+      </div>
+      <div class="form-group">
+        <label for="register-email">Email</label>
+        <input type="email" id="register-email" required>
+      </div>
+      <div class="form-group">
+        <label for="register-password">Password</label>
+        <input type="password" id="register-password" required>
+      </div>
+      <div id="register-error" class="error-message"></div>
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <p>Already registered? <a href="#" id="show-login-btn">Login here</a></p>
+  </div>
+
+  <div id="home-screen" class="container" style="display:none;">
+    <header class="header">
+      <h1 id="welcome-message">Welcome!</h1>
+      <nav>
+        <a href="#" id="report-btn" class="btn">New Report</a>
+        <a href="#" id="logout-btn" class="btn-secondary">Logout</a>
+      </nav>
+    </header>
+    
+    <h2>Your Submitted Reports</h2> <div id="live-feed-content" class="feed-container">
+      </div>
+  </div>
+
+  <div id="form-screen" class="container card" style="display:none;">
+    <h2>Submit a New Report</h2>
+    <form id="report-form">
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" required>
+          <option value="">-- Select a Category --</option>
+          <option value="Issue: Maintenance">Issue: Maintenance (Broken chair, light, etc.)</option>
+          <option value="Issue: IT/Network">Issue: IT/Network (Wi-Fi, PC issue)</option>
+          <option value="Issue: Cleaning">Issue: Cleaning (Spill, trash)</option>
+          <option value="Issue: Safety">Issue: Safety (Hazard, security)</option>
+          <option value="Question: General Inquiry">Question: General Inquiry</option>
+        </select>
+      </div>
+
+      <div id="location-fields">
+        <div class="form-group">
+          <label for="building">Building</label>
+          <input type="text" id="building" placeholder="e.g., Admin Block">
+        </div>
+        <div class="form-group">
+          <label for="floor">Floor</label>
+          <input type="text" id="floor" placeholder="e.g., 2nd Floor">
+        </div>
+        <div class="form-group">
+          <label for="room">Room / Area</label>
+          <input type="text" id="room" placeholder="e.g., Room 204 or Lobby">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" placeholder="Please provide details..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="image-upload">Upload Image (Optional)</label>
+        <input type="file" id="image-upload" accept="image/*">
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+        <button type="submit" id="submit-report-btn" class="btn">Submit Report</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // This is the corrected API_URL logic.
+    const API_URL = (function() {
+      if (window.APP_API_URL) return window.APP_API_URL;
+      const host = window.location.hostname;
+      const protocol = window.location.protocol;
+      if (protocol === 'file:') return 'http://127.0.0.1:5000';
+      if (host === '127.0.0.1' || host === 'localhost') return 'http://127.0.0.1:5000';
+      return window.location.origin;
+    })();
+
+    // Elements
+    const loginScreen = document.getElementById('login-screen');
+    const registerScreen = document.getElementById('register-screen');
+    const homeScreen = document.getElementById('home-screen');
+    const formScreen = document.getElementById('form-screen');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const reportForm = document.getElementById('report-form');
+    const showRegisterBtn = document.getElementById('show-register-btn');
+    const showLoginBtn = document.getElementById('show-login-btn');
+    const reportBtn = document.getElementById('report-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const submitReportBtn = document.getElementById('submit-report-btn');
+    const liveFeedContent = document.getElementById('live-feed-content');
+    const welcomeMessage = document.getElementById('welcome-message');
+    const categorySelect = document.getElementById('category');
+    const locationFields = document.getElementById('location-fields');
+    const loginError = document.getElementById('login-error');
+    const registerError = document.getElementById('register-error');
+
+    function showScreen(screen) {
+      [loginScreen, registerScreen, homeScreen, formScreen].forEach(s => {
+        if (s) s.style.display = 'none';
+      });
+      if (screen) screen.style.display = 'block';
+    }
+
+    showRegisterBtn.addEventListener('click', () => showScreen(registerScreen));
+    showLoginBtn.addEventListener('click', () => showScreen(loginScreen));
+    reportBtn.addEventListener('click', (e) => { e.preventDefault(); showScreen(formScreen); });
+    cancelBtn.addEventListener('click', (e) => { e.preventDefault(); showScreen(homeScreen); });
+    logoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('jwt_token');
+      checkLogin();
+    });
+
+    // ===================================================================
+    // Helper function to get headers with token
+    // ===================================================================
+    function getTokenHeaders(extra = {}) {
+      const token = localStorage.getItem('jwt_token');
+      const headers = Object.assign({'Content-Type': 'application/json'}, extra);
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      return headers;
+    }
+
+    // JWT parsing (handles URL-safe base64 + padding)
+    function base64UrlDecode(str) {
+      str = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (str.length % 4) str += '=';
+      try {
+        return atob(str);
+      } catch (e) {
+        return null;
+      }
+    }
+    function parseJwt(token) {
+      if (!token) return null;
+      const parts = token.split('.');
+      if (parts.length !== 3) return null;
+      const payload = base64UrlDecode(parts[1]);
+      if (!payload) return null;
+      try { return JSON.parse(payload); } catch (e) { return null; }
+    }
+
+    // Register
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      registerError.innerText = '';
+      const data = {
+        usn: document.getElementById('register-usn').value.trim(),
+        email: document.getElementById('register-email').value.trim(),
+        password: document.getElementById('register-password').value
+      };
+      try {
+        const res = await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.msg || 'Registration failed');
+        alert('Registration successful. Please login.');
+        showScreen(loginScreen);
+      } catch (err) {
+        console.error('Registration fetch error:', err);
+        registerError.innerText = err.message;
+      }
+    });
+
+    // Login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.innerText = '';
+      const data = {
+        usn: document.getElementById('login-usn').value.trim(),
+        password: document.getElementById('login-password').value
+      };
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.msg || 'Login failed');
+        localStorage.setItem('jwt_token', json.access_token);
+        checkLogin();
+      } catch (err)
+ {
+        console.error('Login fetch error:', err);
+        loginError.innerText = err.message;
+      }
+    });
+
+    // Dynamic form
+    categorySelect.addEventListener('change', () => {
+      if (categorySelect.value.startsWith('Question:')) {
+        locationFields.style.display = 'none';
+      } else {
+        locationFields.style.display = 'block';
+      }
+    });
+
+    // ===================================================================
+    // UPDATED FUNCTION: Now fetches /my-reports securely
+    // ===================================================================
+    async function loadReports() {
+      liveFeedContent.innerHTML = '<p>Loading your reports...</p>';
+      try {
+        const res = await fetch(`${API_URL}/reports/my-reports`, {
+          headers: getTokenHeaders() 
+        });
+        
+        if (res.status === 401) { 
+             checkLogin(); 
+             return;
+        }
+        if (!res.ok) throw new Error('Failed to fetch reports');
+        
+        const reports = await res.json();
+        liveFeedContent.innerHTML = '';
+        if (!reports || reports.length === 0) {
+          liveFeedContent.innerHTML = '<p>You have not submitted any reports yet.</p>';
+          return;
+        }
+        
+        const frag = document.createDocumentFragment();
+        reports.forEach(report => {
+          const item = document.createElement('div');
+          item.className = 'feed-item';
+          const header = document.createElement('div');
+          header.className = 'feed-item-header';
+          header.textContent = report.category || 'No category';
+          item.appendChild(header);
+
+          if (report.building || report.floor || report.room) {
+            const loc = document.createElement('div');
+            loc.className = 'feed-item-location';
+            loc.textContent = `${report.building || ''} (${report.floor || ''}) - ${report.room || ''}`;
+            item.appendChild(loc);
+          }
+
+          const status = document.createElement('div');
+          const statusSlug = (report.status || '').replace(/\s+/g, '-');
+          status.className = `feed-item-status status-${statusSlug}`;
+          status.textContent = report.status || 'Unknown';
+          item.appendChild(status);
+
+          if (report.description) {
+            const desc = document.createElement('div');
+            desc.textContent = report.description;
+            item.appendChild(desc);
+          }
+
+          if (report.image_url) {
+            const img = document.createElement('img');
+            img.className = 'feed-item-image';
+            img.src = `${API_URL}${report.image_url}`;
+            img.alt = 'Issue Image';
+            img.onerror = () => { img.style.display = 'none'; };
+            item.appendChild(img);
+          }
+
+          frag.appendChild(item);
+        });
+        liveFeedContent.appendChild(frag);
+      } catch (err) {
+        console.error('Error loading reports:', err);
+        liveFeedContent.innerHTML = '<p>Could not load your reports. Is the server running?</p>';
+      }
+    }
+    // ===================================================================
+
+    // Submit report
+    reportForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitReportBtn.disabled = true;
+      submitReportBtn.innerText = 'Submitting...';
+
+      const token = localStorage.getItem('jwt_token');
+      if (!token) {
+        alert('You are not logged in.');
+        checkLogin();
+        submitReportBtn.disabled = false;
+        submitReportBtn.innerText = 'Submit Report';
+        return;
+      }
+
+      let imageUrl = '';
+      const imageFile = document.getElementById('image-upload').files[0];
+      if (imageFile) {
+        const fd = new FormData();
+        fd.append('file', imageFile);
+        try {
+          const up = await fetch(`${API_URL}/upload_image`, { method: 'POST', body: fd });
+          const json = await up.json();
+          if (!up.ok || json.status !== 'success') throw new Error(json.message || 'Image upload failed');
+          imageUrl = json.image_url;
+        } catch (err) {
+          // ===================================================================
+          // THIS IS THE LINE I FIXED
+          // ===================================================================
+          alert('Image upload failed: ' + (err.message || 'try again'));
+          // ===================================================================
+          submitReportBtn.disabled = false;
+          submitReportBtn.innerText = 'Submit Report';
+          return;
+        }
+      }
+
+      const reportData = {
+        category: categorySelect.value,
+        building: document.getElementById('building').value,
+        floor: document.getElementById('floor').value,
+        room: document.getElementById('room').value,
+        description: document.getElementById('description').value,
+        image_url: imageUrl
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/add_report`, {
+          method: 'POST',
+          headers: getTokenHeaders(), // Use the helper function
+          body: JSON.stringify(reportData)
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.msg || 'Failed to submit report');
+        alert('Report submitted successfully');
+        reportForm.reset();
+        locationFields.style.display = 'block';
+        showScreen(homeScreen);
+        loadReports();
+      } catch (err) {
+        console.error('Submit error:', err);
+        alert('Failed to submit report: ' + (err.message || 'unknown error'));
+      } finally {
+        submitReportBtn.disabled = false;
+        submitReportBtn.innerText = 'Submit Report';
+      }
+    });
+
+    // ===================================================================
+    // UPDATED FUNCTION: Now redirects admins to admin.html
+    // ===================================================================
+    function checkLogin() {
+      const token = localStorage.getItem('jwt_token');
+      if (token) {
+        const payload = parseJwt(token) || {};
+        
+        const usn = payload.sub || ''; 
+        const role = payload.role || ''; 
+
+        if (role === 'admin') {
+          window.location.href = 'admin.html';
+          return; 
+        }
+
+        if (usn) welcomeMessage.innerText = `Welcome, ${usn}!`;
+        else welcomeMessage.innerText = 'Welcome!';
+        
+        showScreen(homeScreen);
+        loadReports(); 
+      } else {
+        showScreen(loginScreen);
+      }
+    }
+    // ===================================================================
+
+    // Boot
+    checkLogin();
+  </script>
+</body>
+</html>

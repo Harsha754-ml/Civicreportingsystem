@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <style>
+    /* Global Styles */
+    :root {
+      /* Light Mode Colors (Default) */
+      --primary-color: #007bff;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --info-color: #17a2b8;
+      --light-color: #f8f9fa;
+      --dark-color: #343a40;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --border-color: #dee2e6;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    
+    /* ============================================================
+       DARK MODE STYLES
+       ============================================================ */
+    body.dark {
+      --primary-color: #0d6efd;
+      --success-color: #198754;
+      --warning-color: #ffc107;
+      --info-color: #0dcaf0;
+      --light-color: #212529; /* Table header bg */
+      --dark-color: #e9ecef;  /* Light text */
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #495057;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    body.dark table {
+        color: var(--dark-color);
+    }
+    
+    body.dark tbody tr:nth-child(even) {
+        background-color: #2a2a2a;
+    }
+    body.dark tbody tr:hover {
+        background-color: #343a40;
+    }
+    
+    body.dark .confidential {
+        background: #332d1e;
+        color: #ffdd7c;
+    }
+    
+    body.dark select.status-select,
+    body.dark select.assign-select {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+        border-color: #444;
+    }
+    
+    body.dark select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(13,110,253,0.25);
+    }
+    
+    body.dark .status-In-Review, 
+    body.dark .status-Working {
+        color: #000;
+    }
+    /* ============================================================
+       END DARK MODE
+       ============================================================ */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--dark-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      width: 95%;
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+    p {
+      margin-bottom: 1.5rem;
+      color: #6c757d;
+    }
+
+    /* ============================================================
+       NEW HEADER & BUTTON STYLES
+       ============================================================ */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .header h1 {
+        margin-bottom: 0;
+    }
+    .header nav {
+        display: flex;
+        gap: 0.75rem;
+    }
+    .header nav a {
+        width: auto;
+        padding: 0.6rem 1rem;
+    }
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      background-color: var(--light-color);
+      color: var(--dark-color);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background-color: #e2e6ea;
+    }
+    body.dark .btn-secondary {
+        background-color: #343a40;
+        color: var(--dark-color);
+        border-color: #6c757d;
+    }
+    body.dark .btn-secondary:hover {
+        background-color: #495057;
+    }
+    /* ============================================================
+       END NEW STYLES
+       ============================================================ */
+
+
+    /* Table Styles */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    th {
+      background-color: var(--light-color);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    
+    tbody tr:nth-child(even) {
+        background-color: #fdfdfd;
+    }
+    tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+    
+    /* Table Cell Content */
+    .details-col p {
+        font-size: 0.9rem;
+        color: var(--dark-color);
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .report-image {
+        max-width: 250px;
+        max-height: 200px;
+        border-radius: 8px;
+        margin-top: 0.5rem;
+        border: 1px solid var(--border-color);
+        object-fit: cover;
+    }
+    
+    .confidential {
+        background: #fffbe6;
+        font-family: monospace;
+        font-size: 0.95rem;
+        word-break: break-all;
+    }
+    
+    select.status-select,
+    select.assign-select {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+    
+    select.status-select {
+        margin-top: 0.75rem;
+    }
+    
+    select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    }
+
+    .status-pill {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-Submitted {
+      background-color: var(--info-color);
+      color: #fff;
+    }
+    .status-In-Review, .status-Working {
+      background-color: var(--warning-color);
+      color: #333;
+    }
+    .status-Completed {
+      background-color: var(--success-color);
+      color: #fff;
+    }
+    .status-Unassigned {
+        background-color: #eee;
+        color: #555;
+    }
+    
+    /* Toast Notification */
+    .toast {
+      visibility: hidden;
+      min-width: 250px;
+      background-color: var(--dark-color);
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 1rem;
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.3s, visibility 0.3s, bottom 0.3s;
+    }
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+      bottom: 50px;
+    }
+    
+    body.dark .toast {
+        background-color: #e9ecef;
+        color: #121212;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            font-size: 0.9rem;
+        }
+        .container {
+            width: 100%;
+            margin: 0;
+            padding: 1rem;
+            border-radius: 0;
+        }
+        
+        table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        th, td {
+            min-width: 180px; 
+        }
+        
+        .details-col {
+            min-width: 300px; 
+        }
+    }
+    
+  </style>
+</head>
+<body class="dark"> <div class="container">
+    
+    <div class="header">
+      <h1>Admin Dashboard</h1>
+      <nav>
+        <a href="#" id="logout-btn" class="btn-secondary">Logout</a>
+      </nav>
+    </div>
+    <p>This is the central dashboard for all campus reports.</p>
+
+    <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Report Details</th>
+              <th>Student Info (Confidential)</th>
+              <th>Status</th>
+              <th>Assign To</th>
+            </tr>
+          </thead>
+          <tbody id="reports-table-body">
+            </tbody>
+        </table>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Report updated!</div>
+
+  <script>
+    // This is the corrected API_URL logic.
+    const API_URL = (function() {
+      if (window.APP_API_URL) return window.APP_API_URL;
+      const host = window.location.hostname;
+      const protocol = window.location.protocol;
+      if (protocol === 'file:') return 'http://127.0.0.1:5000';
+      if (host === '127.0.0.1' || host === 'localhost') return 'http://127.0.0.1:5000';
+      return window.location.origin;
+    })();
+
+    const tableBody = document.getElementById('reports-table-body');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg = "Report updated!") {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function getTokenHeaders(extra = {}) {
+      const token = localStorage.getItem('jwt_token');
+      const headers = Object.assign({'Content-Type': 'application/json'}, extra);
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      return headers;
+    }
+
+    function sanitizeClassName(str = '') {
+      return (str || '').toString().replace(/\s+/g, '-').replace(/[^A-Za-z0-9\-_]/g, '');
+    }
+
+    async function updateReport(reportId, key, value) {
+      try {
+        const response = await fetch(`${API_URL}/admin/update_report/${reportId}`, {
+          method: 'POST',
+          headers: getTokenHeaders(),
+          body: JSON.stringify({ [key]: value })
+        });
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.msg || 'Update failed');
+        showToast();
+        await loadAllReports();
+      } catch (err) {
+        console.error('Update failed:', err);
+        showToast('Update failed: ' + (err.message || 'unknown'));
+      }
+    }
+
+    async function loadAllReports() {
+      try {
+        const response = await fetch(`${API_URL}/admin/all_reports`, {
+          headers: getTokenHeaders({}) 
+        });
+        if (!response.ok) {
+          const j = await response.json().catch(()=>({}));
+          throw new Error(`${response.status}: ${j.msg || 'Failed to fetch'}`);
+        }
+        const reports = await response.json();
+        tableBody.innerHTML = '';
+
+        if (reports.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="5">No reports found.</td></tr>';
+            return;
+        }
+
+        reports.forEach(report => {
+          const row = document.createElement('tr');
+
+          const imageHtml = report.image_url
+            ? `<a href="${API_URL}${report.image_url}" target="_blank"><img src="${API_URL}${report.image_url}" alt="Report Image" class="report-image"></a>`
+            : '(No image)';
+
+          const statusSlug = sanitizeClassName(report.status);
+
+          row.innerHTML = `
+            <td>${report.id}</td>
+            <td class="details-col">
+              <strong>${escapeHtml(report.category || '')}</strong><br>
+              <small>${escapeHtml(report.building || '')} (${escapeHtml(report.floor || '')}) - ${escapeHtml(report.room || '')}</small>
+              <p>${escapeHtml(report.description || '')}</p>
+              ${imageHtml}
+            </td>
+            <td class="confidential">
+              USN: ${escapeHtml(report.student_usn)}<br>
+              Email: ${escapeHtml(report.email || '')}
+            </td>
+            <td>
+              <span class="status-pill status-${statusSlug}">${escapeHtml(report.status || '')}</span>
+              <br>
+              <select class="status-select" data-id="${report.id}">
+                <option value="" disabled selected>Change Status...</option>
+                <option value="Submitted" ${report.status === 'Submitted' ? 'selected' : ''}>Submitted</option>
+                <option value="In Review" ${report.status === 'In Review' ? 'selected' : ''}>In Review</option>
+                <option value="Working" ${report.status === 'Working' ? 'selected' : ''}>Working</option>
+                <option value="Completed" ${report.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </td>
+            <td>
+              <select class="assign-select" data-id="${report.id}">
+                <option value="Unassigned" ${report.assigned_to === 'Unassigned' ? 'selected' : ''}>Unassigned</option>
+                <option value="Maintenance Team" ${report.assigned_to === 'Maintenance Team' ? 'selected' : ''}>Maintenance Team</option>
+                <option value="IT Team" ${report.assigned_to === 'IT Team' ? 'selected' : ''}>IT Team</option>
+                <option value="Cleaning Team" ${report.assigned_to === 'Cleaning Team' ? 'selected' : ''}>Cleaning Team</option>
+              </select>
+            </td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+        // wire up selects after DOM update
+        document.querySelectorAll('.status-select').forEach(select => {
+          select.addEventListener('change', (e) => {
+            const id = e.target.dataset.id;
+            const newStatus = e.target.value;
+            if (newStatus) {
+                e.target.disabled = true;
+                updateReport(id, 'status', newStatus);
+            }
+          });
+        });
+        document.querySelectorAll('.assign-select').forEach(select => {
+          select.addEventListener('change', (e) => {
+            const id = e.target.dataset.id;
+            const newAss = e.target.value;
+            e.target.disabled = true;
+            updateReport(id, 'assigned_to', newAss);
+          });
+        });
+
+      } catch (err) {
+        console.error('Failed to load reports:', err);
+        let msg = `<strong>Failed to load reports.</strong><br>Details: ${escapeHtml(err.message)}.`;
+        
+        if (err.message.includes('401') || err.message.includes('403') || err.message.includes('token')) {
+            msg += "<br><br>Your session may have expired or you don't have admin rights. Please go to the <strong>index.html</strong> page to log in again as an admin.";
+        }
+        tableBody.innerHTML = `<tr><td colspan="5">${msg}</td></tr>`;
+      }
+    }
+
+    // Small client-side HTML escape
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str.replace(/[&<>"']/g, function (m) {
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);
+      });
+    }
+
+    loadAllReports();
+
+    // ===================================================================
+    // NEW: Logout Button Functionality
+    // ===================================================================
+    document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('jwt_token');
+        // Redirect back to the login page
+        window.location.href = 'index.html'; 
+    });
+    // ===================================================================
+  </script>
+</body>
+</html>
